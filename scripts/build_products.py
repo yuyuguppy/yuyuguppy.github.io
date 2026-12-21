@@ -449,6 +449,7 @@ def product_page(row: dict[str, str], variant_rows: list[dict[str, str]], relate
         <div class="price">NT$ {money(row.get('price')):,} 起</div>
         <div>{intro_html}</div>
         <a class="button" href="{h(buy_url)}">查看即時庫存並選購</a>
+        <a class="button" href="https://line.me/R/ti/p/@118rfvyo" target="_blank" rel="noopener noreferrer" style="background:#06c755;color:#fff;margin-left:8px">LINE 私訊詢問</a>
       </section>
     </div>
     <section class="section">
