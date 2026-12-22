@@ -107,6 +107,9 @@ def read_rows(csv_path: Path) -> list[dict[str, str]]:
     for row in rows:
         for key, value in list(row.items()):
             row[key] = clean(value)
+        # slug 空白時用 id 代替，避免新增商品漏填就讓整個自動更新失敗
+        if not row.get("slug"):
+            row["slug"] = row["id"].lower()
     return rows
 
 
@@ -496,6 +499,8 @@ def write_sitemap(root: Path, mains: list[dict[str, str]]) -> None:
         (f"{SITE}/about.html", "monthly", "0.7"),
         (f"{SITE}/portfolio.html", "monthly", "0.8"),
         (f"{SITE}/visit.html", "monthly", "0.8"),
+        (f"{SITE}/betta.html", "weekly", "0.9"),
+        (f"{SITE}/guides.html", "monthly", "0.8"),
         (f"{SITE}/guides/", "monthly", "0.9"),
         (f"{SITE}/guides/guppy-care.html", "monthly", "0.8"),
         (f"{SITE}/guides/betta-care.html", "monthly", "0.8"),
